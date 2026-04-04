@@ -1,16 +1,14 @@
 package org.seregogy.domain.entity;
 
-import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
 import org.jetbrains.annotations.Nullable;
 import java.util.UUID;
 
-@AllArgsConstructor
 @Getter
-@Builder
+@Builder(toBuilder = true)
 public class Room {
-    private UUID id;
+    private UUID id = UUID.randomUUID();
     private String name;
 
     @Nullable

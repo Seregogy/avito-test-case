@@ -31,7 +31,7 @@ public class BookSlotUseCase {
      * @throws SlotBusyException Слот уже кем-то занят
      * @throws UserNotFoundException Пользователь с данным id не был найден
      */
-    public void execute(UUID userId, UUID slotId)
+    public Booking execute(UUID userId, UUID slotId)
             throws UserNotFoundException, SlotNotFoundException, SlotBusyException,
             ContextualUnsupportedRoleException {
 
@@ -46,18 +46,12 @@ public class BookSlotUseCase {
         if (!slot.getStatus().isFree())
             throw new SlotBusyException();
 
-        slot = slotRepository.save(
+        slotRepository.save(
             slot.toBuilder()
                 .status(Status.Busy)
                 .build()
         );
 
-        bookingRepository.save(
-            Booking.builder()
-                .user(user)
-                .slot(slot)
-                .status(org.seregogy.domain.entity.booking.Status.Active)
-                .build()
-        );
+        return bookingRepository.create(userId, slotId, org.seregogy.domain.entity.booking.Status.Active);
     }
 }

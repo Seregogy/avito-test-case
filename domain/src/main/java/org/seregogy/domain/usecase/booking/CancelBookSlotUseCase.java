@@ -4,7 +4,6 @@ import lombok.AllArgsConstructor;
 import org.seregogy.domain.entity.booking.Booking;
 import org.seregogy.domain.entity.booking.Status;
 import org.seregogy.domain.entity.exception.*;
-import org.seregogy.domain.entity.slot.Slot;
 import org.seregogy.domain.entity.user.Role;
 import org.seregogy.domain.entity.user.User;
 import org.seregogy.domain.repository.BookingRepository;

@@ -83,25 +83,10 @@ public class SlotsRecord extends UpdatableRecordImpl<SlotsRecord> {
     }
 
     /**
-     * Setter for <code>public.slots.user_id</code>.
-     */
-    public SlotsRecord setUserId(UUID value) {
-        set(4, value);
-        return this;
-    }
-
-    /**
-     * Getter for <code>public.slots.user_id</code>.
-     */
-    public UUID getUserId() {
-        return (UUID) get(4);
-    }
-
-    /**
      * Setter for <code>public.slots.room_id</code>.
      */
     public SlotsRecord setRoomId(UUID value) {
-        set(5, value);
+        set(4, value);
         return this;
     }
 
@@ -109,14 +94,14 @@ public class SlotsRecord extends UpdatableRecordImpl<SlotsRecord> {
      * Getter for <code>public.slots.room_id</code>.
      */
     public UUID getRoomId() {
-        return (UUID) get(5);
+        return (UUID) get(4);
     }
 
     /**
      * Setter for <code>public.slots.status</code>.
      */
     public SlotsRecord setStatus(SlotStatus value) {
-        set(6, value);
+        set(5, value);
         return this;
     }
 
@@ -124,7 +109,7 @@ public class SlotsRecord extends UpdatableRecordImpl<SlotsRecord> {
      * Getter for <code>public.slots.status</code>.
      */
     public SlotStatus getStatus() {
-        return (SlotStatus) get(6);
+        return (SlotStatus) get(5);
     }
 
     // -------------------------------------------------------------------------
@@ -150,14 +135,13 @@ public class SlotsRecord extends UpdatableRecordImpl<SlotsRecord> {
     /**
      * Create a detached, initialised SlotsRecord
      */
-    public SlotsRecord(UUID id, LocalTime startTime, LocalTime endTime, LocalDate date, UUID userId, UUID roomId, SlotStatus status) {
+    public SlotsRecord(UUID id, LocalTime startTime, LocalTime endTime, LocalDate date, UUID roomId, SlotStatus status) {
         super(Slots.SLOTS);
 
         setId(id);
         setStartTime(startTime);
         setEndTime(endTime);
         setDate(date);
-        setUserId(userId);
         setRoomId(roomId);
         setStatus(status);
         resetTouchedOnNotNull();

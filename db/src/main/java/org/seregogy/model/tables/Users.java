@@ -32,7 +32,7 @@ import org.seregogy.model.Keys;
 import org.seregogy.model.Public;
 import org.seregogy.model.enums.UserRole;
 import org.seregogy.model.tables.Bookings.BookingsPath;
-import org.seregogy.model.tables.Slots.SlotsPath;
+import org.seregogy.model.tables.Rooms.RoomsPath;
 import org.seregogy.model.tables.records.UsersRecord;
 
 
@@ -162,16 +162,16 @@ public class Users extends TableImpl<UsersRecord> {
         return _bookings;
     }
 
-    private transient SlotsPath _slots;
+    private transient RoomsPath _rooms;
 
     /**
-     * Get the implicit to-many join path to the <code>public.slots</code> table
+     * Get the implicit to-many join path to the <code>public.rooms</code> table
      */
-    public SlotsPath slots() {
-        if (_slots == null)
-            _slots = new SlotsPath(this, null, Keys.SLOTS__SLOTS_USER_ID_FKEY.getInverseKey());
+    public RoomsPath rooms() {
+        if (_rooms == null)
+            _rooms = new RoomsPath(this, null, Keys.ROOMS__ROOMS_CREATOR_ID_FKEY.getInverseKey());
 
-        return _slots;
+        return _rooms;
     }
 
     @Override

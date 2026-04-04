@@ -15,4 +15,7 @@ public class Room {
 
     @Nullable
     private String description;
+
+    @Nullable
+    private Integer capacity;
 }

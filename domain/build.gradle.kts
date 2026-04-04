@@ -12,11 +12,11 @@ repositories {
 }
 
 dependencies {
-    compileOnly("org.jetbrains:annotations:26.1.0")
+    compileOnly(libs.jetbrains.annotations)
 
-    testImplementation(platform("org.junit:junit-bom:5.10.0"))
-    testImplementation("org.junit.jupiter:junit-jupiter")
-    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+    testImplementation(platform(libs.junit.bom))
+    testImplementation(libs.junit.jupiter)
+    testRuntimeOnly(libs.junit.platform)
 }
 
 tasks.test {

@@ -9,7 +9,6 @@ import org.seregogy.domain.entity.user.User;
 import org.seregogy.domain.repository.RoomRepository;
 import org.seregogy.domain.repository.UserRepository;
 
-import java.util.NoSuchElementException;
 import java.util.UUID;
 
 @AllArgsConstructor

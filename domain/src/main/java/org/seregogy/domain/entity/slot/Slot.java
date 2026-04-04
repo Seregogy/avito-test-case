@@ -10,7 +10,6 @@ import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.UUID;
 
-@AllArgsConstructor
 @Getter
 @Builder(toBuilder = true)
 public class Slot {

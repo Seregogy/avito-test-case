@@ -1,6 +1,5 @@
 package org.seregogy.domain.entity.booking;
 
-import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
 import org.seregogy.domain.entity.slot.Slot;
@@ -8,11 +7,10 @@ import org.seregogy.domain.entity.user.User;
 
 import java.util.UUID;
 
-@AllArgsConstructor
 @Getter
 @Builder(toBuilder = true)
 public class Booking {
-    private UUID id;
+    private UUID id = UUID.randomUUID();
 
     private User user;
     private Slot slot;

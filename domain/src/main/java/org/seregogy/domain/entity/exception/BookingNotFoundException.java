@@ -1,6 +1,6 @@
 package org.seregogy.domain.entity.exception;
 
-import lombok.experimental.SuperBuilder;
+import lombok.Builder;
 
-@SuperBuilder
+@Builder
 public class BookingNotFoundException extends NotFoundElementByIdException { }

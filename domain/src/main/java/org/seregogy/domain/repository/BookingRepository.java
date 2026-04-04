@@ -1,12 +1,17 @@
 package org.seregogy.domain.repository;
 
 import org.seregogy.domain.entity.booking.Booking;
+import org.seregogy.domain.entity.booking.Status;
 import org.seregogy.domain.entity.exception.BookingNotFoundException;
+import org.seregogy.domain.entity.exception.SlotNotFoundException;
+import org.seregogy.domain.entity.exception.UserNotFoundException;
 
 import java.util.List;
 import java.util.UUID;
 
 public interface BookingRepository {
+    Booking create(UUID userId, UUID slotId, Status status) throws UserNotFoundException, SlotNotFoundException;
+
     Booking save(Booking booking);
 
     Booking find(UUID id) throws BookingNotFoundException;

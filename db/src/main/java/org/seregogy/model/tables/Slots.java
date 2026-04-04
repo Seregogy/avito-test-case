@@ -36,7 +36,6 @@ import org.seregogy.model.Public;
 import org.seregogy.model.enums.SlotStatus;
 import org.seregogy.model.tables.Bookings.BookingsPath;
 import org.seregogy.model.tables.Rooms.RoomsPath;
-import org.seregogy.model.tables.Users.UsersPath;
 import org.seregogy.model.tables.records.SlotsRecord;
 
 
@@ -80,11 +79,6 @@ public class Slots extends TableImpl<SlotsRecord> {
      * The column <code>public.slots.date</code>.
      */
     public final TableField<SlotsRecord, LocalDate> DATE = createField(DSL.name("date"), SQLDataType.LOCALDATE.nullable(false).defaultValue(DSL.field(DSL.raw("CURRENT_DATE"), SQLDataType.LOCALDATE)), this, "");
-
-    /**
-     * The column <code>public.slots.user_id</code>.
-     */
-    public final TableField<SlotsRecord, UUID> USER_ID = createField(DSL.name("user_id"), SQLDataType.UUID, this, "");
 
     /**
      * The column <code>public.slots.room_id</code>.
@@ -170,7 +164,7 @@ public class Slots extends TableImpl<SlotsRecord> {
 
     @Override
     public List<ForeignKey<SlotsRecord, ?>> getReferences() {
-        return Arrays.asList(Keys.SLOTS__SLOTS_ROOM_ID_FKEY, Keys.SLOTS__SLOTS_USER_ID_FKEY);
+        return Arrays.asList(Keys.SLOTS__SLOTS_ROOM_ID_FKEY);
     }
 
     private transient RoomsPath _rooms;
@@ -183,18 +177,6 @@ public class Slots extends TableImpl<SlotsRecord> {
             _rooms = new RoomsPath(this, Keys.SLOTS__SLOTS_ROOM_ID_FKEY, null);
 
         return _rooms;
-    }
-
-    private transient UsersPath _users;
-
-    /**
-     * Get the implicit join path to the <code>public.users</code> table.
-     */
-    public UsersPath users() {
-        if (_users == null)
-            _users = new UsersPath(this, Keys.SLOTS__SLOTS_USER_ID_FKEY, null);
-
-        return _users;
     }
 
     private transient BookingsPath _bookings;

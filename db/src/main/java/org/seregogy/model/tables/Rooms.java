@@ -4,7 +4,9 @@
 package org.seregogy.model.tables;
 
 
+import java.util.Arrays;
 import java.util.Collection;
+import java.util.List;
 import java.util.UUID;
 
 import org.jooq.Condition;
@@ -30,6 +32,7 @@ import org.jooq.impl.TableImpl;
 import org.seregogy.model.Keys;
 import org.seregogy.model.Public;
 import org.seregogy.model.tables.Slots.SlotsPath;
+import org.seregogy.model.tables.Users.UsersPath;
 import org.seregogy.model.tables.records.RoomsRecord;
 
 
@@ -73,6 +76,11 @@ public class Rooms extends TableImpl<RoomsRecord> {
      * The column <code>public.rooms.capacity</code>.
      */
     public final TableField<RoomsRecord, Integer> CAPACITY = createField(DSL.name("capacity"), SQLDataType.INTEGER, this, "");
+
+    /**
+     * The column <code>public.rooms.creator_id</code>.
+     */
+    public final TableField<RoomsRecord, UUID> CREATOR_ID = createField(DSL.name("creator_id"), SQLDataType.UUID, this, "");
 
     private Rooms(Name alias, Table<RoomsRecord> aliased) {
         this(alias, aliased, (Field<?>[]) null, null);
@@ -144,6 +152,23 @@ public class Rooms extends TableImpl<RoomsRecord> {
     @Override
     public UniqueKey<RoomsRecord> getPrimaryKey() {
         return Keys.ROOMS_PKEY;
+    }
+
+    @Override
+    public List<ForeignKey<RoomsRecord, ?>> getReferences() {
+        return Arrays.asList(Keys.ROOMS__ROOMS_CREATOR_ID_FKEY);
+    }
+
+    private transient UsersPath _users;
+
+    /**
+     * Get the implicit join path to the <code>public.users</code> table.
+     */
+    public UsersPath users() {
+        if (_users == null)
+            _users = new UsersPath(this, Keys.ROOMS__ROOMS_CREATOR_ID_FKEY, null);
+
+        return _users;
     }
 
     private transient SlotsPath _slots;

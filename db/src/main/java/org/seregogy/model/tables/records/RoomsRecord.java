@@ -79,6 +79,21 @@ public class RoomsRecord extends UpdatableRecordImpl<RoomsRecord> {
         return (Integer) get(3);
     }
 
+    /**
+     * Setter for <code>public.rooms.creator_id</code>.
+     */
+    public RoomsRecord setCreatorId(UUID value) {
+        set(4, value);
+        return this;
+    }
+
+    /**
+     * Getter for <code>public.rooms.creator_id</code>.
+     */
+    public UUID getCreatorId() {
+        return (UUID) get(4);
+    }
+
     // -------------------------------------------------------------------------
     // Primary key information
     // -------------------------------------------------------------------------
@@ -102,13 +117,14 @@ public class RoomsRecord extends UpdatableRecordImpl<RoomsRecord> {
     /**
      * Create a detached, initialised RoomsRecord
      */
-    public RoomsRecord(UUID id, String name, String description, Integer capacity) {
+    public RoomsRecord(UUID id, String name, String description, Integer capacity, UUID creatorId) {
         super(Rooms.ROOMS);
 
         setId(id);
         setName(name);
         setDescription(description);
         setCapacity(capacity);
+        setCreatorId(creatorId);
         resetTouchedOnNotNull();
     }
 }

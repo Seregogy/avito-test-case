@@ -1,4 +1,5 @@
 plugins {
+	id("nu.studer.jooq") version "10.2.1"
 	id("java")
 }
 
@@ -12,13 +13,15 @@ repositories {
 dependencies {
 	testImplementation(platform(libs.junit.bom))
 	testImplementation(libs.junit.jupiter)
+
+	implementation(libs.postgres.driver)
+	jooqGenerator(libs.postgres.driver)
 }
 
 tasks.test {
 	useJUnitPlatform()
 }
 
-/*
 jooq {
 	configurations {
 		create("main") {
@@ -27,7 +30,7 @@ jooq {
 
 				jdbc.apply {
 					driver = "org.postgresql.Driver"
-					url = "jdbc:postgresql://localhost:5432/auto-loan-service"
+					url = "jdbc:postgresql://localhost:5432/avito-test-case"
 					user = "postgres"
 				}
 
@@ -44,11 +47,11 @@ jooq {
 					}
 
 					target.apply {
-						packageName = "com.financial.loan.persistence.model"
+						packageName = "org.seregogy.model"
 						directory = "src/main/java"
 					}
 				}
 			}
 		}
 	}
-}*/
+}

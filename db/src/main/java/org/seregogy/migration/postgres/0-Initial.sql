@@ -14,6 +14,8 @@ CREATE TABLE IF NOT EXISTS rooms (
 	capacity INTEGER
 );
 
+CREATE TYPE slot_status AS ENUM ('Free', 'Busy');
+
 CREATE TABLE IF NOT EXISTS slots (
 	id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     	start_time TIME NOT NULL DEFAULT (CURRENT_TIME AT TIME ZONE 'UTC'),

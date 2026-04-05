@@ -1,6 +1,7 @@
 package org.seregogy.data.repository;
 
 import lombok.AllArgsConstructor;
+import lombok.Builder;
 import org.jooq.DSLContext;
 import org.seregogy.data.mapper.*;
 import org.seregogy.domain.entity.booking.Booking;
@@ -18,6 +19,7 @@ import java.util.UUID;
 import static org.seregogy.model.Tables.*;
 
 @AllArgsConstructor
+@Builder
 public class BookingRepositoryImpl implements BookingRepository {
     private final DSLContext context;
     private final BookingMapper bookingMapper;
@@ -25,7 +27,7 @@ public class BookingRepositoryImpl implements BookingRepository {
     private final SlotMapper slotMapper;
 
     @Override
-    public Booking create(UUID userId, UUID slotId, Status status)
+    public Booking create(UUID userId, UUID slotId, Status status, String conferenceLink)
             throws UserNotFoundException, SlotNotFoundException {
 
         User user = context.selectFrom(USERS)
@@ -44,6 +46,7 @@ public class BookingRepositoryImpl implements BookingRepository {
                 .set(BOOKINGS.SLOT_ID, slotId)
                 .set(BOOKINGS.USER_ID, userId)
                 .set(BOOKINGS.STATUS, BookingStatusMapper.toDb(status))
+                .set(BOOKINGS.CONFERENCE_LINK, conferenceLink)
                 .returning()
                 .fetchOne()
                 .map(bookingMapper).toBuilder()
@@ -55,10 +58,10 @@ public class BookingRepositoryImpl implements BookingRepository {
     @Override
     public Booking save(Booking booking) {
         return context.update(BOOKINGS)
-                .set(BOOKINGS.ID, booking.getId())
                 .set(BOOKINGS.STATUS, BookingStatusMapper.toDb(booking.getStatus()))
                 .set(BOOKINGS.USER_ID, booking.getUser().getId())
                 .set(BOOKINGS.SLOT_ID, booking.getSlot().getId())
+                .set(BOOKINGS.CONFERENCE_LINK, booking.getConferenceLink())
                 .returning()
                 .fetchOne()
                 .map(bookingMapper).toBuilder()

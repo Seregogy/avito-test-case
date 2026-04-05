@@ -3,11 +3,9 @@ package org.seregogy.domain.entity.slot;
 import lombok.Builder;
 import org.seregogy.domain.entity.Room;
 
-import lombok.AllArgsConstructor;
 import lombok.Getter;
 
-import java.time.LocalDate;
-import java.time.LocalTime;
+import java.time.LocalDateTime;
 import java.util.UUID;
 
 @Getter
@@ -16,8 +14,8 @@ public class Slot {
     private UUID id;
 
     private Room room;
-    private LocalDate date;
-    private LocalTime time;
+    private LocalDateTime start;
+    private LocalDateTime end;
 
     private Status status;
 }

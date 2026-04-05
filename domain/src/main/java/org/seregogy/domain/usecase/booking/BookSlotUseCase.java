@@ -13,12 +13,13 @@ import org.seregogy.domain.entity.user.User;
 import org.seregogy.domain.repository.BookingRepository;
 import org.seregogy.domain.repository.SlotRepository;
 import org.seregogy.domain.repository.UserRepository;
+import org.seregogy.domain.usecase.user.RequireRoleUseCase;
 
 import java.util.UUID;
 
 @AllArgsConstructor
 public class BookSlotUseCase {
-    private final UserRepository userRepository;
+    private final RequireRoleUseCase requireRole;
     private final BookingRepository bookingRepository;
     private final SlotRepository slotRepository;
 
@@ -35,16 +36,11 @@ public class BookSlotUseCase {
             throws UserNotFoundException, SlotNotFoundException, SlotBusyException,
             ContextualUnsupportedRoleException {
 
-        User user = userRepository.find(userId);
-        if (!user.getRole().require(Role.User))
-            throw ContextualUnsupportedRoleException.builder()
-                    .expectedRole(Role.User)
-                    .actualRole(user.getRole())
-                    .build();
+        requireRole.execute(userId, Role.User);
 
         Slot slot = slotRepository.find(slotId);
         if (!slot.getStatus().isFree())
-            throw new SlotBusyException();
+            throw new SlotBusyException(slotId);
 
         slotRepository.save(
             slot.toBuilder()
@@ -52,6 +48,10 @@ public class BookSlotUseCase {
                 .build()
         );
 
-        return bookingRepository.create(userId, slotId, org.seregogy.domain.entity.booking.Status.Active);
+        return bookingRepository.create(
+                userId,
+                slotId,
+                org.seregogy.domain.entity.booking.Status.Active
+        );
     }
 }

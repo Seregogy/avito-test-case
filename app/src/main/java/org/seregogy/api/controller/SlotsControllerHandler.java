@@ -20,7 +20,6 @@ public class SlotsControllerHandler {
 
     @GetMapping("/rooms/{roomId}/slots/list")
     public GetSlotsListResponse getSlotsListResponse(@PathVariable UUID roomId, @RequestParam LocalDate date) {
-        log.info("AAAAAAAAAAAAAAAA {}", date.toString());
         return new GetSlotsListResponse(getAllAvailableSlots.execute(roomId, date));
     }
 }

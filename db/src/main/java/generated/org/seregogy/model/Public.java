@@ -13,6 +13,7 @@ import org.jooq.impl.DSL;
 import org.jooq.impl.SchemaImpl;
 import org.seregogy.model.tables.Bookings;
 import org.seregogy.model.tables.Rooms;
+import org.seregogy.model.tables.Schedules;
 import org.seregogy.model.tables.Slots;
 import org.seregogy.model.tables.Users;
 
@@ -39,6 +40,11 @@ public class Public extends SchemaImpl {
      * The table <code>public.rooms</code>.
      */
     public final Rooms ROOMS = Rooms.ROOMS;
+
+    /**
+     * The table <code>public.schedules</code>.
+     */
+    public final Schedules SCHEDULES = Schedules.SCHEDULES;
 
     /**
      * The table <code>public.slots</code>.
@@ -68,6 +74,7 @@ public class Public extends SchemaImpl {
         return Arrays.asList(
             Bookings.BOOKINGS,
             Rooms.ROOMS,
+            Schedules.SCHEDULES,
             Slots.SLOTS,
             Users.USERS
         );

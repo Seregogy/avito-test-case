@@ -48,7 +48,7 @@ jooq {
 
 					target.apply {
 						packageName = "org.seregogy.model"
-						directory = "src/main/java"
+						directory = "src/main/java/generated"
 					}
 				}
 			}

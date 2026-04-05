@@ -14,6 +14,8 @@ public interface BookingRepository {
 
     Booking save(Booking booking);
 
+    List<Booking> getUserBookings(UUID userId) throws UserNotFoundException;
+
     Booking find(UUID id) throws BookingNotFoundException;
     List<Booking> getAllBookings(Integer limit, Integer page);
 }

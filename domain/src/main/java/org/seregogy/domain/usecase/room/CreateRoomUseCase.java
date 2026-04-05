@@ -23,7 +23,7 @@ public class CreateRoomUseCase {
      * @throws ContextualUnsupportedRoleException Роль пользователя несоответствует требуемой роли бизнес-сценария
      * @throws UserNotFoundException Пользователь с данным id не был найден
      */
-    public UUID execute(UUID userId, Room room)
+    public Room execute(UUID userId, Room room)
             throws ContextualUnsupportedRoleException, UserNotFoundException {
 
         requireRole.execute(userId, Role.Admin);
@@ -33,6 +33,6 @@ public class CreateRoomUseCase {
                 room.getCreator().getId(),
                 room.getDescription(),
                 room.getCapacity()
-        ).getId();
+        );
     }
 }

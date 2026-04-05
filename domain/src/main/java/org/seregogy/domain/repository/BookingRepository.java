@@ -10,7 +10,7 @@ import java.util.List;
 import java.util.UUID;
 
 public interface BookingRepository {
-    Booking create(UUID userId, UUID slotId, Status status) throws UserNotFoundException, SlotNotFoundException;
+    Booking create(UUID userId, UUID slotId, Status status, String conferenceLink) throws UserNotFoundException, SlotNotFoundException;
 
     Booking save(Booking booking);
 

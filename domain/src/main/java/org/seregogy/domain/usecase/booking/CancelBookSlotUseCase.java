@@ -11,6 +11,7 @@ import org.seregogy.domain.repository.SlotRepository;
 import org.seregogy.domain.repository.UserRepository;
 import org.seregogy.domain.usecase.user.RequireRoleUseCase;
 
+import java.util.Objects;
 import java.util.UUID;
 
 @AllArgsConstructor
@@ -26,18 +27,18 @@ public class CancelBookSlotUseCase {
      * @throws ContextualUnsupportedRoleException Роль пользователя несоответствует требуемой роли бизнес-сценария
      * @throws UnavailableResourceException Недоступный ресурс для данного пользователя (чужая бронь)
      */
-    public void execute(UUID userId, UUID bookingId) throws UserNotFoundException, ContextualUnsupportedRoleException,
+    public Booking execute(UUID userId, UUID bookingId) throws UserNotFoundException, ContextualUnsupportedRoleException,
             BookingNotFoundException, UnavailableResourceException {
 
         requireRole.execute(userId, Role.User);
 
         Booking booking = bookingRepository.find(bookingId);
 
-        if (booking.getUser().getId() != userId)
+        if (!Objects.equals(booking.getUser().getId().toString(), userId.toString()))
             throw new UnavailableResourceException();
 
         if (booking.getStatus().isCanceled())
-            return;
+            return booking;
 
         bookingRepository.save(
             booking.toBuilder()
@@ -50,5 +51,7 @@ public class CancelBookSlotUseCase {
                         .status(org.seregogy.domain.entity.slot.Status.Free)
                         .build()
         );
+
+        return booking;
     }
 }

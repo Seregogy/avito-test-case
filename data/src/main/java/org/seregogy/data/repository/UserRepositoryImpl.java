@@ -1,6 +1,7 @@
 package org.seregogy.data.repository;
 
 import lombok.AllArgsConstructor;
+import lombok.Builder;
 import org.jooq.DSLContext;
 import org.seregogy.data.mapper.RoleMapper;
 import org.seregogy.data.mapper.RoomMapper;
@@ -18,6 +19,7 @@ import java.util.UUID;
 import static org.seregogy.model.Tables.*;
 
 @AllArgsConstructor
+@Builder
 public class UserRepositoryImpl implements UserRepository {
     private final DSLContext context;
     private final UserMapper userMapper;

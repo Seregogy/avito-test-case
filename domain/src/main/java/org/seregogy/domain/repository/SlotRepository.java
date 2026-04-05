@@ -16,10 +16,14 @@ public interface SlotRepository {
             Status status
     );
 
+    void createSlots(
+        List<Slot> slots
+    );
+
     Slot save(Slot slot);
 
     Slot find(UUID id) throws SlotNotFoundException;
-    List<Slot> getAll();
+    List<Slot> getAllAvailable(UUID roomId);
 
     Boolean deleteIfExists(UUID id);
 }

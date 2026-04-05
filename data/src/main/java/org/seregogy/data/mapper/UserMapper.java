@@ -1,5 +1,6 @@
 package org.seregogy.data.mapper;
 
+import org.jetbrains.annotations.Nullable;
 import org.jooq.Record;
 import org.jooq.RecordMapper;
 import org.seregogy.domain.entity.user.User;
@@ -8,7 +9,7 @@ import static org.seregogy.model.Tables.USERS;
 
 public class UserMapper implements RecordMapper<Record, User> {
     @Override
-    public User map(Record record) {
+    public @Nullable User map(Record record) {
         return User.builder()
                 .id(record.get(USERS.ID))
                 .email(record.get(USERS.EMAIL))

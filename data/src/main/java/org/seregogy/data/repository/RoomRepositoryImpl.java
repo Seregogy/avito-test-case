@@ -1,6 +1,7 @@
 package org.seregogy.data.repository;
 
 import lombok.AllArgsConstructor;
+import lombok.Builder;
 import org.jetbrains.annotations.Nullable;
 import org.jooq.DSLContext;
 import org.seregogy.data.mapper.RoomMapper;
@@ -12,8 +13,10 @@ import java.util.List;
 import java.util.UUID;
 
 import static org.seregogy.model.Tables.ROOMS;
+import static org.seregogy.model.Tables.SCHEDULES;
 
 @AllArgsConstructor
+@Builder
 public class RoomRepositoryImpl implements RoomRepository {
     private final DSLContext context;
     private final RoomMapper roomMapper;
@@ -44,6 +47,13 @@ public class RoomRepositoryImpl implements RoomRepository {
         return context.selectFrom(ROOMS)
                 .fetch()
                 .map(roomMapper);
+    }
+
+    @Override
+    public Boolean haveSchedule(UUID roomId) {
+        return !context.selectFrom(SCHEDULES)
+                .where(SCHEDULES.ROOM_ID.eq(roomId))
+                .fetch().isEmpty();
     }
 
     @Override

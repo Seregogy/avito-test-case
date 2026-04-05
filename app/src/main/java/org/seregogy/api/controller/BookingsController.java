@@ -16,6 +16,7 @@ import org.seregogy.domain.usecase.booking.CancelBookSlotUseCase;
 import org.seregogy.domain.usecase.booking.GetAllBookingsUseCase;
 import org.seregogy.domain.usecase.booking.GetUserBookingsUseCase;
 import org.seregogy.jwt.AuthUser;
+import org.springframework.http.HttpStatus;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
@@ -33,6 +34,7 @@ public class BookingsController {
     private final CancelBookSlotUseCase cancelBookSlot;
 
     @PostMapping("/bookings/create")
+    @ResponseStatus(HttpStatus.CREATED)
     public BookSlotResponse bookSlot(@AuthUser UUID userId, @RequestBody BookSlotRequest request)
             throws UserNotFoundException, SlotNotFoundException, SlotBusyException, ContextualUnsupportedRoleException,
             SlotExpiredException {

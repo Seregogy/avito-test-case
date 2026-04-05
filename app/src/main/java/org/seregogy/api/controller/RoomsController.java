@@ -30,13 +30,11 @@ public class RoomsController {
     @GetMapping(path = "/list", produces = MediaType.APPLICATION_JSON_VALUE)
     @JsonInclude(JsonInclude.Include.NON_NULL)
     public GetAllRoomsResponse getRooms() {
-        List<Room> rooms = getAllRooms.execute();
-        log.info("Debug info: {}", rooms);
-
-        return new GetAllRoomsResponse(rooms);
+        return new GetAllRoomsResponse(getAllRooms.execute());
     }
 
     @PostMapping("/create")
+    @ResponseStatus(HttpStatus.CREATED)
     @JsonInclude(JsonInclude.Include.NON_NULL)
     public Room createRoom(@AuthUser UUID userId, @RequestBody CreateRoomRequest createRoomRequest)
             throws UserNotFoundException, ContextualUnsupportedRoleException {

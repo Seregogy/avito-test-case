@@ -4,11 +4,12 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+import org.seregogy.domain.entity.user.User;
 
-@NoArgsConstructor
-@AllArgsConstructor
-@Getter
 @Data
-public class DummyLoginResponse {
-    private String token;
+@NoArgsConstructor
+@Getter
+@AllArgsConstructor
+public class RegisterUserResponse {
+    private User user;
 }

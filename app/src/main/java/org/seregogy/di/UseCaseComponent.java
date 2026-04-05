@@ -2,6 +2,7 @@ package org.seregogy.di;
 
 import org.seregogy.domain.repository.*;
 import org.seregogy.domain.service.ConferenceService;
+import org.seregogy.domain.service.PasswordEncodeService;
 import org.seregogy.domain.usecase.booking.BookSlotUseCase;
 import org.seregogy.domain.usecase.booking.CancelBookSlotUseCase;
 import org.seregogy.domain.usecase.booking.GetAllBookingsUseCase;
@@ -10,6 +11,8 @@ import org.seregogy.domain.usecase.room.CreateRoomUseCase;
 import org.seregogy.domain.usecase.room.GetAllRoomsUseCase;
 import org.seregogy.domain.usecase.schedule.CreateScheduleUseCase;
 import org.seregogy.domain.usecase.slot.GetAllAvailableSlotsUseCase;
+import org.seregogy.domain.usecase.user.CreateUserUseCase;
+import org.seregogy.domain.usecase.user.LoginUserUseCase;
 import org.seregogy.domain.usecase.user.RequireRoleUseCase;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -40,9 +43,9 @@ public class UseCaseComponent {
 
     @Bean
     public CancelBookSlotUseCase cancelBookSlotUseCase(
-        RequireRoleUseCase requireRoleUseCase,
-        BookingRepository bookingRepository,
-        SlotRepository slotRepository
+            RequireRoleUseCase requireRoleUseCase,
+            BookingRepository bookingRepository,
+            SlotRepository slotRepository
     ) {
         return new CancelBookSlotUseCase(
                 requireRoleUseCase,
@@ -53,8 +56,8 @@ public class UseCaseComponent {
 
     @Bean
     public GetAllBookingsUseCase getAllBookingsUseCase(
-          RequireRoleUseCase requireRoleUseCase,
-          BookingRepository bookingRepository
+            RequireRoleUseCase requireRoleUseCase,
+            BookingRepository bookingRepository
     ) {
         return new GetAllBookingsUseCase(
                 requireRoleUseCase,
@@ -111,5 +114,27 @@ public class UseCaseComponent {
             SlotRepository slotRepository
     ) {
         return new GetAllAvailableSlotsUseCase(slotRepository);
+    }
+
+    @Bean
+    public CreateUserUseCase createUserUseCase(
+            PasswordEncodeService passwordEncodeService,
+            UserRepository userRepository
+    ) {
+        return new CreateUserUseCase(
+                passwordEncodeService,
+                userRepository
+        );
+    }
+
+    @Bean
+    public LoginUserUseCase loginUserUseCase(
+            PasswordEncodeService passwordEncodeService,
+            UserRepository userRepository
+    ) {
+        return new LoginUserUseCase(
+                passwordEncodeService,
+                userRepository
+        );
     }
 }

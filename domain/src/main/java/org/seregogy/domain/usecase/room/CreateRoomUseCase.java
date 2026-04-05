@@ -8,13 +8,14 @@ import org.seregogy.domain.entity.user.Role;
 import org.seregogy.domain.entity.user.User;
 import org.seregogy.domain.repository.RoomRepository;
 import org.seregogy.domain.repository.UserRepository;
+import org.seregogy.domain.usecase.user.RequireRoleUseCase;
 
 import java.util.UUID;
 
 @AllArgsConstructor
 public class CreateRoomUseCase {
+    private final RequireRoleUseCase requireRole;
     private final RoomRepository roomRepository;
-    private final UserRepository userRepository;
 
     /**
      * Создает новую комнату и привязывает к юзеру, который её создал
@@ -25,18 +26,13 @@ public class CreateRoomUseCase {
     public UUID execute(UUID userId, Room room)
             throws ContextualUnsupportedRoleException, UserNotFoundException {
 
-        User user = userRepository.find(userId);
-        if (!user.getRole().require(Role.Admin))
-            throw ContextualUnsupportedRoleException.builder()
-                    .expectedRole(Role.Admin)
-                    .actualRole(user.getRole())
-                    .build();
+        requireRole.execute(userId, Role.Admin);
 
-        Room savedRoom = roomRepository.save(room);
-        UUID savedRoomId = savedRoom.getId();
-
-        userRepository.addRoom(userId, savedRoomId);
-
-        return savedRoomId;
+        return roomRepository.create(
+                room.getName(),
+                room.getCreator().getId(),
+                room.getDescription(),
+                room.getCapacity()
+        ).getId();
     }
 }

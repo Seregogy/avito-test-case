@@ -9,12 +9,13 @@ import org.seregogy.domain.entity.user.User;
 import org.seregogy.domain.repository.BookingRepository;
 import org.seregogy.domain.repository.SlotRepository;
 import org.seregogy.domain.repository.UserRepository;
+import org.seregogy.domain.usecase.user.RequireRoleUseCase;
 
 import java.util.UUID;
 
 @AllArgsConstructor
 public class CancelBookSlotUseCase {
-    private final UserRepository userRepository;
+    private final RequireRoleUseCase requireRole;
     private final BookingRepository bookingRepository;
     private final SlotRepository slotRepository;
 
@@ -28,13 +29,7 @@ public class CancelBookSlotUseCase {
     public void execute(UUID userId, UUID bookingId) throws UserNotFoundException, ContextualUnsupportedRoleException,
             BookingNotFoundException, UnavailableResourceException {
 
-        User user = userRepository.find(userId);
-
-        if (!user.getRole().require(Role.User))
-            throw ContextualUnsupportedRoleException.builder()
-                    .expectedRole(Role.User)
-                    .actualRole(user.getRole())
-                    .build();
+        requireRole.execute(userId, Role.User);
 
         Booking booking = bookingRepository.find(bookingId);
 

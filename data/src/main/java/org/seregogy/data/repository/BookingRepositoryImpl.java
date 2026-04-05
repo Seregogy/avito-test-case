@@ -20,7 +20,6 @@ import static org.seregogy.model.Tables.*;
 @AllArgsConstructor
 public class BookingRepositoryImpl implements BookingRepository {
     private final DSLContext context;
-    private final FullBookingMapper fullBookingMapper;
     private final BookingMapper bookingMapper;
     private final UserMapper userMapper;
     private final SlotMapper slotMapper;
@@ -69,31 +68,20 @@ public class BookingRepositoryImpl implements BookingRepository {
     }
 
     @Override
+    public List<Booking> getUserBookings(UUID userId) {
+        return context.selectFrom(BOOKINGS)
+                .where(BOOKINGS.USER_ID.eq(userId))
+                .fetch()
+                .map(bookingMapper);
+    }
+
+    @Override
     public Booking find(UUID id) throws BookingNotFoundException {
-        return context.select(
-                BOOKINGS.ID,
-                BOOKINGS.STATUS,
-                BOOKINGS.SLOT_ID,
-                BOOKINGS.USER_ID,
-
-                USERS.ID,
-                USERS.EMAIL,
-                USERS.CREATED_AT,
-                USERS.ROLE,
-
-                SLOTS.ID,
-                SLOTS.DATE,
-                SLOTS.START_TIME,
-                SLOTS.STATUS,
-                SLOTS.ROOM_ID
-            )
-            .from(BOOKINGS)
-            .innerJoin(USERS).on(BOOKINGS.USER_ID.eq(USERS.ID))
-            .innerJoin(SLOTS).on(BOOKINGS.SLOT_ID.eq(SLOTS.ID))
+        return context.selectFrom(BOOKINGS)
             .where(BOOKINGS.ID.eq(id))
             .fetchOptional()
             .orElseThrow(() -> BookingNotFoundException.builder().build())
-            .map(fullBookingMapper);
+            .map(bookingMapper);
     }
 
     @Override

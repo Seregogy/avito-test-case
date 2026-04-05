@@ -18,6 +18,8 @@ dependencies {
 	testImplementation(platform(libs.junit.bom))
 	testImplementation(libs.junit.jupiter)
 
+	compileOnly(libs.jetbrains.annotations)
+
 	implementation(libs.jooq)
 	implementation(libs.postgres.driver)
 

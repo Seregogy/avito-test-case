@@ -18,5 +18,7 @@ public interface RoomRepository {
     Room find(UUID id) throws RoomNotFoundException;
     List<Room> findAll();
 
+    Boolean haveSchedule(UUID roomId);
+
     Boolean deleteIfExists(UUID id);
 }

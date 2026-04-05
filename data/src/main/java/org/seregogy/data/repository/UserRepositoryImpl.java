@@ -1,6 +1,7 @@
 package org.seregogy.data.repository;
 
 import lombok.AllArgsConstructor;
+import lombok.Builder;
 import org.jooq.DSLContext;
 import org.seregogy.data.mapper.RoleMapper;
 import org.seregogy.data.mapper.RoomMapper;
@@ -18,10 +19,12 @@ import java.util.UUID;
 import static org.seregogy.model.Tables.*;
 
 @AllArgsConstructor
+@Builder
 public class UserRepositoryImpl implements UserRepository {
     private final DSLContext context;
     private final UserMapper userMapper;
     private final RoomMapper roomMapper;
+    private final SlotMapper slotMapper;
 
     @Override
     public User save(User user) {
@@ -65,8 +68,6 @@ public class UserRepositoryImpl implements UserRepository {
 
     @Override
     public List<Slot> getBookedSlots(UUID userId) {
-        SlotMapper slotMapper = new SlotMapper(null);
-
         return context.select(SLOTS.fields())
                 .from(BOOKINGS)
                 .innerJoin(SLOTS).on(BOOKINGS.SLOT_ID.eq(SLOTS.ID))

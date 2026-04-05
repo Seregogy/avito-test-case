@@ -78,6 +78,11 @@ public class Bookings extends TableImpl<BookingsRecord> {
      */
     public final TableField<BookingsRecord, UUID> SLOT_ID = createField(DSL.name("slot_id"), SQLDataType.UUID, this, "");
 
+    /**
+     * The column <code>public.bookings.conference_link</code>.
+     */
+    public final TableField<BookingsRecord, String> CONFERENCE_LINK = createField(DSL.name("conference_link"), SQLDataType.CLOB, this, "");
+
     private Bookings(Name alias, Table<BookingsRecord> aliased) {
         this(alias, aliased, (Field<?>[]) null, null);
     }

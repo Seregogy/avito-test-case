@@ -20,7 +20,6 @@ import static org.seregogy.model.Tables.*;
 @AllArgsConstructor
 public class BookingRepositoryImpl implements BookingRepository {
     private final DSLContext context;
-    private final FullBookingMapper fullBookingMapper;
     private final BookingMapper bookingMapper;
     private final UserMapper userMapper;
     private final SlotMapper slotMapper;
@@ -82,7 +81,7 @@ public class BookingRepositoryImpl implements BookingRepository {
             .where(BOOKINGS.ID.eq(id))
             .fetchOptional()
             .orElseThrow(() -> BookingNotFoundException.builder().build())
-            .map(fullBookingMapper);
+            .map(bookingMapper);
     }
 
     @Override

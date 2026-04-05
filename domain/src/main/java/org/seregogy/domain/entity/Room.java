@@ -10,7 +10,7 @@ import java.util.UUID;
 @Getter
 @Builder(toBuilder = true)
 public class Room {
-    private UUID id = UUID.randomUUID();
+    private UUID id;
     private String name;
 
     private User creator;

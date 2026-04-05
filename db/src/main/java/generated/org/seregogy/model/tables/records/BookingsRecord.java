@@ -80,6 +80,21 @@ public class BookingsRecord extends UpdatableRecordImpl<BookingsRecord> {
         return (UUID) get(3);
     }
 
+    /**
+     * Setter for <code>public.bookings.conference_link</code>.
+     */
+    public BookingsRecord setConferenceLink(String value) {
+        set(4, value);
+        return this;
+    }
+
+    /**
+     * Getter for <code>public.bookings.conference_link</code>.
+     */
+    public String getConferenceLink() {
+        return (String) get(4);
+    }
+
     // -------------------------------------------------------------------------
     // Primary key information
     // -------------------------------------------------------------------------
@@ -103,13 +118,14 @@ public class BookingsRecord extends UpdatableRecordImpl<BookingsRecord> {
     /**
      * Create a detached, initialised BookingsRecord
      */
-    public BookingsRecord(UUID id, BookingStatus status, UUID userId, UUID slotId) {
+    public BookingsRecord(UUID id, BookingStatus status, UUID userId, UUID slotId, String conferenceLink) {
         super(Bookings.BOOKINGS);
 
         setId(id);
         setStatus(status);
         setUserId(userId);
         setSlotId(slotId);
+        setConferenceLink(conferenceLink);
         resetTouchedOnNotNull();
     }
 }

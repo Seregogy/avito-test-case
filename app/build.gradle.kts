@@ -29,6 +29,8 @@ dependencies {
 
     implementation(libs.jooq)
 
+    implementation(libs.postgres.driver)
+
     implementation(libs.spring.boot.starter.web)
     implementation(libs.spring.boot.security)
     implementation(libs.spring.boot.starter.jooq)

@@ -19,7 +19,7 @@ public class GetAllAvailableSlotsUseCase {
         return slotRepository.getAllAvailable(roomId)
                 .stream()
                 .filter(it ->
-                        it.getStatus().isFree())
+                        it.getStatus().isFree() && it.getStart().toLocalDate().equals(date))
                 .toList();
     }
 }

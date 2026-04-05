@@ -81,6 +81,21 @@ public class UsersRecord extends UpdatableRecordImpl<UsersRecord> {
         return (OffsetDateTime) get(3);
     }
 
+    /**
+     * Setter for <code>public.users.password</code>.
+     */
+    public UsersRecord setPassword(String value) {
+        set(4, value);
+        return this;
+    }
+
+    /**
+     * Getter for <code>public.users.password</code>.
+     */
+    public String getPassword() {
+        return (String) get(4);
+    }
+
     // -------------------------------------------------------------------------
     // Primary key information
     // -------------------------------------------------------------------------
@@ -104,13 +119,14 @@ public class UsersRecord extends UpdatableRecordImpl<UsersRecord> {
     /**
      * Create a detached, initialised UsersRecord
      */
-    public UsersRecord(UUID id, String email, UserRole role, OffsetDateTime createdAt) {
+    public UsersRecord(UUID id, String email, UserRole role, OffsetDateTime createdAt, String password) {
         super(Users.USERS);
 
         setId(id);
         setEmail(email);
         setRole(role);
         setCreatedAt(createdAt);
+        setPassword(password);
         resetTouchedOnNotNull();
     }
 }

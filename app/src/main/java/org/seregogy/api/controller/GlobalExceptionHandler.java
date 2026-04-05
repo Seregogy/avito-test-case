@@ -39,6 +39,12 @@ public class GlobalExceptionHandler {
         return new ErrorResponse("INVALID_ROLE", e.getMessage());
     }
 
+    @ExceptionHandler(InvalidCredentialsException.class)
+    @ResponseStatus(HttpStatus.UNAUTHORIZED)
+    public ErrorResponse handleInvalidCreds(InvalidCredentialsException e) {
+        return new ErrorResponse("INVALID_CREDENTIALS", e.getMessage());
+    }
+
     @ExceptionHandler(ScheduleAlreadyExistsException.class)
     @ResponseStatus(HttpStatus.CONFLICT)
     public ErrorResponse handleScheduleAlreadyExists(ScheduleAlreadyExistsException e) {

@@ -6,6 +6,7 @@ package org.seregogy.model;
 
 import org.seregogy.model.tables.Bookings;
 import org.seregogy.model.tables.Rooms;
+import org.seregogy.model.tables.Schedules;
 import org.seregogy.model.tables.Slots;
 import org.seregogy.model.tables.Users;
 
@@ -25,6 +26,11 @@ public class Tables {
      * The table <code>public.rooms</code>.
      */
     public static final Rooms ROOMS = Rooms.ROOMS;
+
+    /**
+     * The table <code>public.schedules</code>.
+     */
+    public static final Schedules SCHEDULES = Schedules.SCHEDULES;
 
     /**
      * The table <code>public.slots</code>.

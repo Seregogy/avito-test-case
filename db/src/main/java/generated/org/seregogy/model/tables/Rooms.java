@@ -31,6 +31,7 @@ import org.jooq.impl.SQLDataType;
 import org.jooq.impl.TableImpl;
 import org.seregogy.model.Keys;
 import org.seregogy.model.Public;
+import org.seregogy.model.tables.Schedules.SchedulesPath;
 import org.seregogy.model.tables.Slots.SlotsPath;
 import org.seregogy.model.tables.Users.UsersPath;
 import org.seregogy.model.tables.records.RoomsRecord;
@@ -169,6 +170,19 @@ public class Rooms extends TableImpl<RoomsRecord> {
             _users = new UsersPath(this, Keys.ROOMS__ROOMS_CREATOR_ID_FKEY, null);
 
         return _users;
+    }
+
+    private transient SchedulesPath _schedules;
+
+    /**
+     * Get the implicit to-many join path to the <code>public.schedules</code>
+     * table
+     */
+    public SchedulesPath schedules() {
+        if (_schedules == null)
+            _schedules = new SchedulesPath(this, null, Keys.SCHEDULES__SCHEDULES_ROOM_ID_FKEY.getInverseKey());
+
+        return _schedules;
     }
 
     private transient SlotsPath _slots;

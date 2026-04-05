@@ -1,13 +1,19 @@
 plugins {
     id("io.freefair.lombok") version "8.6"
+    application
 
     id("org.springframework.boot") version "3.2.0"
     id("io.spring.dependency-management") version "1.1.4"
     id("java")
+    id("com.gradleup.shadow") version "8.3.5"
 }
 
 group = "org.seregogy"
 version = "1.0-SNAPSHOT"
+
+application {
+    mainClass.set("org.seregogy.Main")
+}
 
 repositories {
     mavenCentral()
@@ -35,4 +41,16 @@ dependencies {
 
 tasks.test {
     useJUnitPlatform()
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+tasks.jar {
+    manifest {
+        attributes["Main-Class"] = application.mainClass.get()
+    }
 }
